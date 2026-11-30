@@ -1,0 +1,41 @@
+# Programa para calcular las horas trabajadas
+# durante la semana por cada recurso
+
+# Funcion para calcular las horas y clasificar la jornada
+def calcular_jornada(recurso):
+
+    # Sumar las horas de lunes a viernes
+    total_horas = sum(recurso[1:6])
+
+    # Clasificar la jornada laboral
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estandar"
+
+    return total_horas, clasificacion
+
+
+# Crear matriz con 4 recursos
+# Formato: Nombre, Lunes, Martes, Miercoles, Jueves, Viernes
+
+matriz = [
+    ["Carlos", 8, 8, 8, 8, 10],
+    ["Maria", 8, 8, 8, 8, 8],
+    ["Pedro", 9, 9, 8, 9, 9],
+    ["Ana", 7, 8, 8, 8, 7]
+]
+
+
+# Mostrar resultados
+print("REPORTE DE HORAS SEMANALES")
+print("-----------------------------------------")
+
+for recurso in matriz:
+
+    total, jornada = calcular_jornada(recurso)
+
+    print("Nombre:", recurso[0])
+    print("Total de horas:", total)
+    print("Clasificacion:", jornada)
+    print("-----------------------------------------")
